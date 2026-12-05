@@ -1111,27 +1111,6 @@ static void xone_dongle_fw_load(struct work_struct *work)
 	pm_runtime_set_autosuspend_delay(&dongle->mt.udev->dev,
 					 XONE_DONGLE_SUSPEND_DELAY);
 	usb_enable_autosuspend(dongle->mt.udev);
-
-	/*
-	* GK: Unecessary. Proper dongle suspension handles better the strict RX filter 
-	* and can allow the reconnection of already paired controllers
-	*/
-	/*
-	 * xone_mt76_init_radio() ends with xone_mt76_set_pairing(false),
-	 * which sets the beacon pair flag to 0 and a restrictive RX filter.
-	 * In this state already-paired controllers cannot reconnect: they see
-	 * the beacon but are rejected by the filter.
-	 *
-	 * Enable pairing so controllers present at boot or after a replug
-	 * reconnect automatically without requiring a manual button press.
-	 * The channel scan cycles through all 12 channels at 2 s each
-	 * (24 s per full cycle), so the timeout must be long enough for
-	 * at least two full cycles.  Use the default 60 s timeout.
-	 */
-	// err = xone_dongle_toggle_pairing(dongle, true);
-	// if (err)
-	// 	dev_err(mt->dev, "%s: enable pairing failed: %d\n",
-	// 		__func__, err);
 }
 
 static int xone_dongle_init(struct xone_dongle *dongle)
@@ -1491,13 +1470,9 @@ static struct usb_driver xone_dongle_driver = {
 	.probe = xone_dongle_probe,
 	.disconnect = xone_dongle_disconnect,
 	.id_table = xone_dongle_id_table,
-
-#ifdef CONFIG_PM
 	.suspend = xone_dongle_suspend,
 	.resume = xone_dongle_resume,
 	.reset_resume = xone_dongle_reset_resume,
-#endif
-
 #if LINUX_VERSION_CODE < KERNEL_VERSION(6, 8, 0)
 	.drvwrap.driver.shutdown = xone_dongle_shutdown,
 #elif LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)

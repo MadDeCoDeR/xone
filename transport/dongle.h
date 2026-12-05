@@ -16,8 +16,6 @@
 
 #define XONE_DONGLE_MAX_CLIENTS 16
 
-#define CONFIG_PM 1
-
 /* autosuspend delay in ms */
 //GK: Reduced to 6s instead of 60s
 #define XONE_DONGLE_SUSPEND_DELAY 6000
