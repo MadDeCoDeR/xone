@@ -447,7 +447,7 @@ static int gip_gamepad_op_input(struct gip_client *client, void *data, u32 len)
 	struct gip_gamepad_pkt_input *pkt = data;
 	struct input_dev *dev = gamepad->input.dev;
 	struct xone_dongle_client *dongle = NULL;
-	if (gamepad->battery.status == POWER_SUPPLY_STATUS_DISCHARGING) {
+	if (gamepad->battery.status == POWER_SUPPLY_STATUS_DISCHARGING && gamepad->client->adapter->type == GIP_ADAPTER_TYPE_DONGLE) {
 		dongle = dev_get_drvdata(&gamepad->client->adapter->dev);
 	}
 	u16 buttons;

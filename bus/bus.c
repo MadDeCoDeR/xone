@@ -122,6 +122,7 @@ static struct bus_type gip_bus_type = {
 
 struct gip_adapter *gip_create_adapter(struct device *parent,
 				       struct gip_adapter_ops *ops,
+					   enum gip_adapter_type_enum type,
 				       int audio_pkts)
 {
 	struct gip_adapter *adap;
@@ -148,6 +149,7 @@ struct gip_adapter *gip_create_adapter(struct device *parent,
 	adap->dev.bus = &gip_bus_type;
 	adap->ops = ops;
 	adap->audio_packet_count = audio_pkts;
+	adap->type = type;
 	dev_set_name(&adap->dev, "gip%d", adap->id);
 	spin_lock_init(&adap->send_lock);
 

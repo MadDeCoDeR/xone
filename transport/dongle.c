@@ -411,7 +411,7 @@ xone_dongle_create_client(struct xone_dongle *dongle, u8 *addr)
 	memcpy(client->address, addr, ETH_ALEN);
 
 	client->adapter = gip_create_adapter(dongle->mt.dev,
-					     &xone_dongle_adapter_ops, 1);
+					     &xone_dongle_adapter_ops, GIP_ADAPTER_TYPE_DONGLE, 1);
 	if (IS_ERR(client->adapter)) {
 		err = PTR_ERR(client->adapter);
 		kfree(client);

@@ -42,9 +42,15 @@ struct gip_adapter_ops {
 	int (*disable_audio)(struct gip_adapter *adap);
 };
 
+enum gip_adapter_type_enum {
+	GIP_ADAPTER_TYPE_WIRED,
+	GIP_ADAPTER_TYPE_DONGLE
+};
+
 struct gip_adapter {
 	struct device dev;
 	int id;
+	enum gip_adapter_type_enum type;
 
 	struct gip_adapter_ops *ops;
 	int audio_packet_count;
@@ -117,6 +123,7 @@ struct gip_driver {
 
 struct gip_adapter *gip_create_adapter(struct device *parent,
 				       struct gip_adapter_ops *ops,
+					   enum gip_adapter_type_enum type,
 				       int audio_pkts);
 int gip_power_off_adapter(struct gip_adapter *adap);
 void gip_destroy_adapter(struct gip_adapter *adap);

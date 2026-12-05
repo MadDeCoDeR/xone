@@ -493,7 +493,7 @@ static int xone_wired_probe(struct usb_interface *intf,
 	if (err)
 		return err;
 
-	wired->adapter = gip_create_adapter(&intf->dev, &xone_wired_adapter_ops,
+	wired->adapter = gip_create_adapter(&intf->dev, &xone_wired_adapter_ops, GIP_ADAPTER_TYPE_WIRED,
 					    XONE_WIRED_NUM_AUDIO_PKTS);
 	if (IS_ERR(wired->adapter))
 		return PTR_ERR(wired->adapter);
