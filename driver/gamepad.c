@@ -436,7 +436,7 @@ static u64 gip_gamepad_valid_input(struct gip_client *client, void* data, u32 le
 					 !!(buttons & GIP_GP_BTN_DPAD_L);
 	hasInput +=  !!(buttons & GIP_GP_BTN_DPAD_D) -
 					 !!(buttons & GIP_GP_BTN_DPAD_U);
-	//dev_dbg(&client->dev, "%s: Has Input %d\n", __func__, hasInput); //GK: ONLY for Debugging
+	dev_dbg(&client->dev, "%s: Has Input %d\n", __func__, hasInput); //GK: ONLY for Debugging
 	return hasInput;
 }
 
@@ -447,7 +447,7 @@ static int gip_gamepad_op_input(struct gip_client *client, void *data, u32 len)
 	struct gip_gamepad_pkt_input *pkt = data;
 	struct input_dev *dev = gamepad->input.dev;
 	struct xone_dongle_client *dongle = NULL;
-	if (gamepad->battery.status == POWER_SUPPLY_STATUS_DISCHARGING && gamepad->client->adapter->type == GIP_ADAPTER_TYPE_DONGLE) {
+	if (gamepad->client->adapter->type == GIP_ADAPTER_TYPE_DONGLE) {
 		dongle = dev_get_drvdata(&gamepad->client->adapter->dev);
 	}
 	u16 buttons;
@@ -556,7 +556,7 @@ static int gip_gamepad_op_input(struct gip_client *client, void *data, u32 len)
 	input_report_abs(dev, ABS_HAT0Y, !!(buttons & GIP_GP_BTN_DPAD_D) -
 					 !!(buttons & GIP_GP_BTN_DPAD_U));
 	input_sync(dev);
-	if (dongle != NULL && gip_gamepad_valid_input(client, data, len) != 0) {
+	if (dongle != NULL && ( gip_gamepad_valid_input(client, data, len) != 0 || gamepad->battery.status != POWER_SUPPLY_STATUS_DISCHARGING)) {
 		pm_runtime_mark_last_busy(&dongle->dongle->mt.udev->dev);
 	}
 	return 0;
